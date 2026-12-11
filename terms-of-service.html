@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Terms of Service — PL Software Lab</title>
+  <script src="lang.js"></script>
   <style>
     :root {
       --primary: #5b4b8a;
@@ -15,6 +16,11 @@
       --muted: #6b6680;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(91, 75, 138, 0.08);
+    }
+
+    html[lang="en"] .lang-es,
+    html[lang="es"] .lang-en {
+      display: none !important;
     }
 
     * {
@@ -46,6 +52,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .logo {
@@ -67,11 +74,12 @@
       place-items: center;
       color: white;
       font-size: 1.1rem;
+      flex-shrink: 0;
     }
 
     nav ul {
       display: flex;
-      gap: 1.8rem;
+      gap: 1.5rem;
       list-style: none;
     }
 
@@ -86,6 +94,42 @@
     nav a:hover,
     nav a.active {
       color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #f0edf8;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--primary);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .btn {
@@ -223,17 +267,23 @@
       color: white;
     }
 
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+      }
+      .nav-cta {
+        display: none;
+      }
+    }
+
     @media (max-width: 768px) {
       .policy-card {
         padding: 1.8rem 1.3rem;
       }
-      nav ul {
-        display: none;
-      }
     }
   </style>
 </head>
-<body>
+<body data-title-en="Terms of Service — PL Software Lab" data-title-es="Términos de Servicio — PL Software Lab">
 
   <!-- Header -->
   <header>
@@ -244,149 +294,293 @@
       </a>
       <nav>
         <ul>
-          <li><a href="index.html#products">Products</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html" class="active">Terms of Service</a></li>
-          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="index.html#products"><span class="lang-en">Products</span><span class="lang-es">Productos</span></a></li>
+          <li><a href="index.html#about"><span class="lang-en">About</span><span class="lang-es">Acerca de</span></a></li>
+          <li><a href="privacy-policy.html"><span class="lang-en">Privacy Policy</span><span class="lang-es">Privacidad</span></a></li>
+          <li><a href="terms-of-service.html" class="active"><span class="lang-en">Terms of Service</span><span class="lang-es">Términos</span></a></li>
+          <li><a href="index.html#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a></li>
         </ul>
       </nav>
-      <a href="index.html" class="btn">Back to Home</a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a href="index.html" class="btn nav-cta"><span class="lang-en">Back to Home</span><span class="lang-es">Volver al Inicio</span></a>
+      </div>
     </div>
   </header>
 
   <!-- Terms of Service Content -->
   <main class="policy-container">
     <article class="policy-card">
-      <div class="policy-header">
-        <h1>Terms of Service</h1>
-        <p class="policy-date">Effective Date &amp; Last Updated: November 24, 2026</p>
-      </div>
 
-      <div class="highlight-box">
-        <p style="margin-bottom: 0;">
-          These Terms of Service ("Terms") govern your download, installation, access to, and use of all mobile applications published by <strong>PL Software Lab (PL Software)</strong> on Google Play and other app marketplaces—including our radio, music playlist, shared media, and family entertainment applications—as well as our website at <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a> (collectively, the "App" or "Service").
+      <!-- ENGLISH VERSION -->
+      <div class="lang-en">
+        <div class="policy-header">
+          <h1>Terms of Service</h1>
+          <p class="policy-date">Effective Date &amp; Last Updated: November 24, 2026</p>
+        </div>
+
+        <div class="highlight-box">
+          <p style="margin-bottom: 0;">
+            These Terms of Service ("Terms") govern your download, installation, access to, and use of all mobile applications published by <strong>PL Software Lab (PL Software)</strong> on Google Play and other app marketplaces—including our radio, music playlist, shared media, and family entertainment applications—as well as our website at <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a> (collectively, the "App" or "Service").
+          </p>
+        </div>
+
+        <h2>1. Acceptance of Terms</h2>
+        <p>
+          By downloading, installing, accessing, or using any PL Software Lab App or Service, you agree to be bound by these Terms of Service and our <a href="privacy-policy.html">Privacy Policy</a>. If you do not agree to these Terms, do not download, install, or use the App.
         </p>
+        <p>
+          These Terms apply to all users worldwide. If you are accessing or using the App on behalf of a minor or as a parent or legal guardian, you accept these Terms on their behalf and are responsible for supervising their use of the App.
+        </p>
+
+        <h2>2. Eligibility, Age Rating (13+) &amp; Alcohol Reference Notice</h2>
+        <p>
+          Our Apps rated <strong>IARC 13+ (Teen)</strong> are intended for users aged <strong>13 years and older</strong> and are not directed to children under the age of 13. You must meet the minimum age required in your country or jurisdiction to consent to these Terms, or have verifiable permission from a parent or legal guardian who agrees to these Terms on your behalf.
+        </p>
+        <p>
+          <strong>Alcohol References &amp; Responsible Use:</strong> Certain party, trivia, or entertainment Apps may contain light or fictional references to alcohol (aligned with an IARC 13+ Alcohol Reference content rating). Such references are strictly for entertainment and social fun—they do not sell, promote, or encourage underage or irresponsible alcohol consumption, and all game activities can be played with non-alcoholic beverages. You are solely responsible for obeying all local legal drinking-age laws and acting responsibly at all times.
+        </p>
+
+        <h2>3. License to Use the App</h2>
+        <p>
+          Subject to your compliance with these Terms, PL Software Lab grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to download, install, and use the App on a compatible mobile device that you own or control solely for your personal, non-commercial entertainment and informational use.
+        </p>
+
+        <h2>4. Acceptable Use &amp; Restrictions</h2>
+        <p>When using the App or Service, you agree that you will <strong>not</strong>:</p>
+        <ul>
+          <li>Copy, modify, adapt, translate, reverse engineer, decompile, disassemble, or attempt to extract the source code of the App, except to the extent expressly permitted by applicable law.</li>
+          <li>Distribute, rent, lease, lend, sell, sublicense, or otherwise transfer the App or any rights in the App to any third party.</li>
+          <li>Circumvent, disable, or interfere with security features, digital rights controls, or advertising mechanisms (including Google AdMob) integrated into the App.</li>
+          <li>Use the App for any unlawful, fraudulent, harmful, or unauthorized purpose, or in any manner that violates local, national, or international laws and regulations.</li>
+          <li>Use automated scripts, bots, or scrapers to access, overload, or disrupt the App, its servers, or connected third-party streams.</li>
+          <li>Remove, obscure, or alter any copyright, trademark, or proprietary notices displayed in the App.</li>
+        </ul>
+
+        <h2>5. Radio Streams, Music Playlists &amp; Third-Party Content</h2>
+        <p>
+          Certain PL Software Lab apps provide access to online radio streams, audio stations, music playlists, or links to third-party media sources:
+        </p>
+        <ul>
+          <li><strong>Third-Party Ownership:</strong> All third-party radio broadcasts, station logos, music tracks, and external media streams accessed through the App remain the sole property of their respective broadcasters, artists, and copyright holders. PL Software Lab does not host, own, or control third-party radio streams.</li>
+          <li><strong>Availability &amp; Quality:</strong> Because external radio stations and media feeds are operated by third parties, we cannot guarantee uninterrupted availability, audio quality, or accuracy of stream metadata. Streams may change or go offline without notice.</li>
+          <li><strong>User-Created Playlists:</strong> You are solely responsible for any playlists, links, or local media files you organize or play within the App, and you agree to use only content you have the legal right to access.</li>
+          <li><strong>Copyright &amp; Takedown Requests:</strong> We respect intellectual property rights. If you are a broadcaster or rights holder and believe a station listing or link in our App infringes your rights or should be removed, please contact us at <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a> and we will promptly review and take appropriate action.</li>
+        </ul>
+
+        <h2>6. Advertising &amp; Third-Party Services</h2>
+        <p>
+          To keep our apps free or affordable, the App may display advertisements served by third-party advertising networks, including <strong>Google AdMob</strong>, and rely on platform services such as <strong>Google Play Services</strong>.
+        </p>
+        <ul>
+          <li>Your interactions with third-party advertisers, external websites, or linked services are solely between you and those third parties.</li>
+          <li>We are not responsible for the content, accuracy, products, services, or privacy practices of third-party advertisements or external sites.</li>
+          <li>Information on how third-party advertising and analytics partners collect and process data—and how you can manage your ad preferences—is detailed in our <a href="privacy-policy.html">Privacy Policy</a>.</li>
+        </ul>
+
+        <h2>7. In-App Purchases &amp; Subscriptions</h2>
+        <p>
+          If any PL Software Lab App offers optional paid features, ad-removal upgrades, or subscriptions:
+        </p>
+        <ul>
+          <li>All payments and billing are processed securely through <strong>Google Play Billing</strong> (or the applicable app marketplace). PL Software Lab does not directly collect or store your payment card information.</li>
+          <li>Subscriptions, if offered, automatically renew unless canceled through your Google Play account settings prior to the end of the current billing period.</li>
+          <li>Refunds are handled in accordance with Google Play's refund policies and applicable consumer protection laws in your jurisdiction.</li>
+        </ul>
+
+        <h2>8. Intellectual Property</h2>
+        <p>
+          Excluding third-party streams, logos, and user-provided content, the App and its original software code, design, graphics, user interface, text, trademarks, and branding ("PL Software Lab" / "PL Software") are owned by PL Software Lab and protected by applicable copyright, trademark, and intellectual property laws worldwide.
+        </p>
+
+        <h2>9. App Updates, Internet Access &amp; Availability</h2>
+        <p>
+          We may periodically release updates, bug fixes, or changes to the App, and may modify, suspend, or discontinue any feature or the entire App at any time without liability. Certain features (such as online radio streaming and advertisements) require an active internet connection; you are responsible for any mobile data or Wi-Fi charges incurred from your carrier or internet provider.
+        </p>
+
+        <h2>10. Google Play Terms</h2>
+        <p>
+          Your download and use of the App from Google Play is also subject to the Google Play Terms of Service. You acknowledge that these Terms are between you and PL Software Lab—not Google LLC—and that PL Software Lab is solely responsible for the App and its content, maintenance, and support.
+        </p>
+
+        <h2>11. Privacy</h2>
+        <p>
+          Your privacy is important to us. Please review our <a href="privacy-policy.html">Privacy Policy</a> to understand how we and our service providers collect, use, store, and protect information when you use the App.
+        </p>
+
+        <h2>12. Termination</h2>
+        <p>
+          These Terms remain in effect until terminated by either you or PL Software Lab. You may terminate them at any time by uninstalling the App and ceasing all use of the Service. We may suspend or terminate your access to the App immediately, without prior notice, if you breach these Terms or if we discontinue the Service. Upon termination, all licenses granted to you under these Terms will immediately cease.
+        </p>
+
+        <h2>13. Disclaimer of Warranties</h2>
+        <p>
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APP AND SERVICE ARE PROVIDED ON AN <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong> BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS.
+        </p>
+
+        <h2>14. Limitation of Liability</h2>
+        <p>
+          TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL PL SOFTWARE LAB OR ITS DEVELOPERS, AFFILIATES, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, REVENUE, OR GOODWILL ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE APP, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE EXTENT LIABILITY CANNOT BE EXCLUDED, OUR TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID TO US FOR THE APP IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR USD $10.00 IF YOU USED THE APP FREE OF CHARGE).
+        </p>
+        <p>
+          Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for incidental or consequential damages; in such jurisdictions, our liability will be limited to the greatest extent permitted by law.
+        </p>
+
+        <h2>15. Governing Law &amp; Severability</h2>
+        <p>
+          These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict-of-law principles, while preserving any mandatory consumer protection rights provided by the laws of your country of residence. If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions will remain in full force and effect.
+        </p>
+
+        <h2>16. Changes to These Terms</h2>
+        <p>
+          We may update these Terms of Service from time to time to reflect changes in our apps, legal requirements, or business practices. When we make changes, we will post the revised Terms on this page and update the "Effective Date &amp; Last Updated" date at the top. Your continued use of the App after any changes become effective constitutes your acceptance of the updated Terms.
+        </p>
+
+        <h2>17. Contact Us</h2>
+        <p>If you have any questions, feedback, support requests, or copyright notices regarding these Terms of Service or our Apps, please contact us:</p>
+        <ul>
+          <li><strong>Developer:</strong> PL Software Lab (PL Software)</li>
+          <li><strong>Email:</strong> <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a></li>
+          <li><strong>Website:</strong> <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a></li>
+        </ul>
       </div>
 
-      <h2>1. Acceptance of Terms</h2>
-      <p>
-        By downloading, installing, accessing, or using any PL Software Lab App or Service, you agree to be bound by these Terms of Service and our <a href="privacy-policy.html">Privacy Policy</a>. If you do not agree to these Terms, do not download, install, or use the App.
-      </p>
-      <p>
-        These Terms apply to all users worldwide. If you are accessing or using the App on behalf of a minor or as a parent or legal guardian, you accept these Terms on their behalf and are responsible for supervising their use of the App.
-      </p>
+      <!-- SPANISH VERSION -->
+      <div class="lang-es">
+        <div class="policy-header">
+          <h1>Términos de Servicio</h1>
+          <p class="policy-date">Fecha de entrada en vigor y última actualización: 24 de noviembre de 2026</p>
+        </div>
 
-      <h2>2. Eligibility, Age Rating (13+) &amp; Alcohol Reference Notice</h2>
-      <p>
-        Our Apps rated <strong>IARC 13+ (Teen)</strong> are intended for users aged <strong>13 years and older</strong> and are not directed to children under the age of 13. You must meet the minimum age required in your country or jurisdiction to consent to these Terms, or have verifiable permission from a parent or legal guardian who agrees to these Terms on your behalf.
-      </p>
-      <p>
-        <strong>Alcohol References &amp; Responsible Use:</strong> Certain party, trivia, or entertainment Apps may contain light or fictional references to alcohol (aligned with an IARC 13+ Alcohol Reference content rating). Such references are strictly for entertainment and social fun—they do not sell, promote, or encourage underage or irresponsible alcohol consumption, and all game activities can be played with non-alcoholic beverages. You are solely responsible for obeying all local legal drinking-age laws and acting responsibly at all times.
-      </p>
+        <div class="highlight-box">
+          <p style="margin-bottom: 0;">
+            Estos Términos de Servicio ("Términos") rigen la descarga, instalación, acceso y uso de todas las aplicaciones móviles publicadas por <strong>PL Software Lab (PL Software)</strong> en Google Play y otras tiendas de aplicaciones —incluidas nuestras aplicaciones de radio, listas de música, medios compartidos y entretenimiento familiar—, así como nuestro sitio web en <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a> (en conjunto, la "Aplicación" o el "Servicio").
+          </p>
+        </div>
 
-      <h2>3. License to Use the App</h2>
-      <p>
-        Subject to your compliance with these Terms, PL Software Lab grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to download, install, and use the App on a compatible mobile device that you own or control solely for your personal, non-commercial entertainment and informational use.
-      </p>
+        <h2>1. Aceptación de los Términos</h2>
+        <p>
+          Al descargar, instalar, acceder o utilizar cualquier Aplicación o Servicio de PL Software Lab, aceptas quedar sujeto a estos Términos de Servicio y a nuestra <a href="privacy-policy.html">Política de Privacidad</a>. Si no estás de acuerdo con estos Términos, no descargues, instales ni utilices la Aplicación.
+        </p>
+        <p>
+          Estos Términos se aplican a todos los usuarios en todo el mundo. Si accedes o utilizas la Aplicación en nombre de un menor o como padre, madre o tutor legal, aceptas estos Términos en su nombre y eres responsable de supervisar su uso de la Aplicación.
+        </p>
 
-      <h2>4. Acceptable Use &amp; Restrictions</h2>
-      <p>When using the App or Service, you agree that you will <strong>not</strong>:</p>
-      <ul>
-        <li>Copy, modify, adapt, translate, reverse engineer, decompile, disassemble, or attempt to extract the source code of the App, except to the extent expressly permitted by applicable law.</li>
-        <li>Distribute, rent, lease, lend, sell, sublicense, or otherwise transfer the App or any rights in the App to any third party.</li>
-        <li>Circumvent, disable, or interfere with security features, digital rights controls, or advertising mechanisms (including Google AdMob) integrated into the App.</li>
-        <li>Use the App for any unlawful, fraudulent, harmful, or unauthorized purpose, or in any manner that violates local, national, or international laws and regulations.</li>
-        <li>Use automated scripts, bots, or scrapers to access, overload, or disrupt the App, its servers, or connected third-party streams.</li>
-        <li>Remove, obscure, or alter any copyright, trademark, or proprietary notices displayed in the App.</li>
-      </ul>
+        <h2>2. Elegibilidad, Clasificación de Edad (13+) y Aviso de Referencias al Alcohol</h2>
+        <p>
+          Nuestras Aplicaciones clasificadas como <strong>IARC 13+ (Adolescentes)</strong> están dirigidas a usuarios de <strong>13 años en adelante</strong> y no están destinadas a niños menores de 13 años. Debes cumplir con la edad mínima requerida en tu país o jurisdicción para aceptar estos Términos, o contar con el permiso verificable de un padre, madre o tutor legal que acepte estos Términos en tu nombre.
+        </p>
+        <p>
+          <strong>Referencias al Alcohol y Uso Responsable:</strong> Ciertas Aplicaciones de fiestas, trivias o entretenimiento pueden contener referencias ligeras o ficticias al alcohol (de acuerdo con la clasificación de contenido IARC 13+ por Referencia al Alcohol). Dichas referencias tienen fines estrictamente recreativos y sociales: no venden, promueven ni fomentan el consumo de alcohol por menores ni el consumo irresponsable, y todas las actividades del juego pueden realizarse con bebidas sin alcohol. Eres el único responsable de cumplir con las leyes locales sobre la edad legal para beber y de actuar de manera responsable en todo momento.
+        </p>
 
-      <h2>5. Radio Streams, Music Playlists &amp; Third-Party Content</h2>
-      <p>
-        Certain PL Software Lab apps provide access to online radio streams, audio stations, music playlists, or links to third-party media sources:
-      </p>
-      <ul>
-        <li><strong>Third-Party Ownership:</strong> All third-party radio broadcasts, station logos, music tracks, and external media streams accessed through the App remain the sole property of their respective broadcasters, artists, and copyright holders. PL Software Lab does not host, own, or control third-party radio streams.</li>
-        <li><strong>Availability &amp; Quality:</strong> Because external radio stations and media feeds are operated by third parties, we cannot guarantee uninterrupted availability, audio quality, or accuracy of stream metadata. Streams may change or go offline without notice.</li>
-        <li><strong>User-Created Playlists:</strong> You are solely responsible for any playlists, links, or local media files you organize or play within the App, and you agree to use only content you have the legal right to access.</li>
-        <li><strong>Copyright &amp; Takedown Requests:</strong> We respect intellectual property rights. If you are a broadcaster or rights holder and believe a station listing or link in our App infringes your rights or should be removed, please contact us at <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a> and we will promptly review and take appropriate action.</li>
-      </ul>
+        <h2>3. Licencia de Uso de la Aplicación</h2>
+        <p>
+          Sujeto al cumplimiento de estos Términos, PL Software Lab te otorga una licencia limitada, no exclusiva, intransferible, no sublicenciable y revocable para descargar, instalar y utilizar la Aplicación en un dispositivo móvil compatible de tu propiedad o bajo tu control, únicamente para tu entretenimiento personal y uso informativo no comercial.
+        </p>
 
-      <h2>6. Advertising &amp; Third-Party Services</h2>
-      <p>
-        To keep our apps free or affordable, the App may display advertisements served by third-party advertising networks, including <strong>Google AdMob</strong>, and rely on platform services such as <strong>Google Play Services</strong>.
-      </p>
-      <ul>
-        <li>Your interactions with third-party advertisers, external websites, or linked services are solely between you and those third parties.</li>
-        <li>We are not responsible for the content, accuracy, products, services, or privacy practices of third-party advertisements or external sites.</li>
-        <li>Information on how third-party advertising and analytics partners collect and process data—and how you can manage your ad preferences—is detailed in our <a href="privacy-policy.html">Privacy Policy</a>.</li>
-      </ul>
+        <h2>4. Uso Aceptable y Restricciones</h2>
+        <p>Al utilizar la Aplicación o el Servicio, aceptas que <strong>no</strong> harás lo siguiente:</p>
+        <ul>
+          <li>Copiar, modificar, adaptar, traducir, aplicar ingeniería inversa, descompilar, desensamblar o intentar extraer el código fuente de la Aplicación, salvo en la medida en que lo permita expresamente la ley aplicable.</li>
+          <li>Distribuir, alquilar, arrendar, prestar, vender, sublicenciar o transferir de otro modo la Aplicación o cualquier derecho sobre la misma a terceros.</li>
+          <li>Eludir, desactivar o interferir con funciones de seguridad, controles de derechos digitales o mecanismos publicitarios (incluido Google AdMob) integrados en la Aplicación.</li>
+          <li>Utilizar la Aplicación para cualquier fin ilegal, fraudulento, perjudicial o no autorizado, o de cualquier manera que infrinja las leyes y regulaciones locales, nacionales o internacionales.</li>
+          <li>Utilizar scripts automatizados, bots o herramientas de extracción para acceder, sobrecargar o interrumpir la Aplicación, sus servidores o transmisiones externas conectadas.</li>
+          <li>Eliminar, ocultar o alterar avisos de derechos de autor, marcas comerciales o propiedad mostrados en la Aplicación.</li>
+        </ul>
 
-      <h2>7. In-App Purchases &amp; Subscriptions</h2>
-      <p>
-        If any PL Software Lab App offers optional paid features, ad-removal upgrades, or subscriptions:
-      </p>
-      <ul>
-        <li>All payments and billing are processed securely through <strong>Google Play Billing</strong> (or the applicable app marketplace). PL Software Lab does not directly collect or store your payment card information.</li>
-        <li>Subscriptions, if offered, automatically renew unless canceled through your Google Play account settings prior to the end of the current billing period.</li>
-        <li>Refunds are handled in accordance with Google Play's refund policies and applicable consumer protection laws in your jurisdiction.</li>
-      </ul>
+        <h2>5. Transmisiones de Radio, Listas de Música y Contenido de Terceros</h2>
+        <p>
+          Algunas aplicaciones de PL Software Lab ofrecen acceso a transmisiones de radio en línea, estaciones de audio, listas de música o enlaces a fuentes multimedia de terceros:
+        </p>
+        <ul>
+          <li><strong>Propiedad de Terceros:</strong> Todas las transmisiones de radio de terceros, logotipos de estaciones, pistas musicales y transmisiones multimedia externas a las que se accede mediante la Aplicación siguen siendo propiedad exclusiva de sus respectivas emisoras, artistas y titulares de derechos de autor. PL Software Lab no aloja, posee ni controla transmisiones de radio de terceros.</li>
+          <li><strong>Disponibilidad y Calidad:</strong> Dado que las estaciones de radio y fuentes multimedia externas son operadas por terceros, no podemos garantizar disponibilidad ininterrumpida, calidad de audio ni exactitud de los metadatos. Las transmisiones pueden cambiar o quedar fuera de línea sin previo aviso.</li>
+          <li><strong>Listas Creadas por el Usuario:</strong> Eres el único responsable de las listas de reproducción, enlaces o archivos de audio locales que organices o reproduzcas en la Aplicación, y aceptas utilizar únicamente contenido al que tengas derecho legal de acceder.</li>
+          <li><strong>Derechos de Autor y Solicitudes de Retiro:</strong> Respetamos los derechos de propiedad intelectual. Si eres una emisora o titular de derechos y consideras que una estación listada o enlace en nuestra Aplicación infringe tus derechos o debe retirarse, contáctanos en <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a> y revisaremos y actuaremos de inmediato.</li>
+        </ul>
 
-      <h2>8. Intellectual Property</h2>
-      <p>
-        Excluding third-party streams, logos, and user-provided content, the App and its original software code, design, graphics, user interface, text, trademarks, and branding ("PL Software Lab" / "PL Software") are owned by PL Software Lab and protected by applicable copyright, trademark, and intellectual property laws worldwide.
-      </p>
+        <h2>6. Publicidad y Servicios de Terceros</h2>
+        <p>
+          Para mantener nuestras aplicaciones gratuitas o accesibles, la Aplicación puede mostrar anuncios proporcionados por redes publicitarias de terceros, incluido <strong>Google AdMob</strong>, y apoyarse en servicios de plataforma como <strong>Google Play Services</strong>.
+        </p>
+        <ul>
+          <li>Tus interacciones con anunciantes externos, sitios web de terceros o servicios enlazados son exclusivamente entre tú y dichos terceros.</li>
+          <li>No somos responsables del contenido, exactitud, productos, servicios o prácticas de privacidad de anuncios o sitios externos de terceros.</li>
+          <li>La información sobre cómo los socios publicitarios y de análisis recopilan y procesan datos —y cómo gestionar tus preferencias de anuncios— se detalla en nuestra <a href="privacy-policy.html">Política de Privacidad</a>.</li>
+        </ul>
 
-      <h2>9. App Updates, Internet Access &amp; Availability</h2>
-      <p>
-        We may periodically release updates, bug fixes, or changes to the App, and may modify, suspend, or discontinue any feature or the entire App at any time without liability. Certain features (such as online radio streaming and advertisements) require an active internet connection; you are responsible for any mobile data or Wi-Fi charges incurred from your carrier or internet provider.
-      </p>
+        <h2>7. Compras dentro de la Aplicación y Suscripciones</h2>
+        <p>
+          Si alguna Aplicación de PL Software Lab ofrece funciones de pago opcionales, eliminación de anuncios o suscripciones:
+        </p>
+        <ul>
+          <li>Todos los pagos y facturaciones se procesan de forma segura a través de <strong>Google Play Billing</strong> (o la tienda de aplicaciones correspondiente). PL Software Lab no recopila ni almacena directamente los datos de tu tarjeta de pago.</li>
+          <li>Las suscripciones, si se ofrecen, se renuevan automáticamente a menos que las canceles desde la configuración de tu cuenta de Google Play antes de que finalice el período de facturación actual.</li>
+          <li>Los reembolsos se gestionan conforme a las políticas de reembolso de Google Play y las leyes de protección al consumidor aplicables en tu jurisdicción.</li>
+        </ul>
 
-      <h2>10. Google Play Terms</h2>
-      <p>
-        Your download and use of the App from Google Play is also subject to the Google Play Terms of Service. You acknowledge that these Terms are between you and PL Software Lab—not Google LLC—and that PL Software Lab is solely responsible for the App and its content, maintenance, and support.
-      </p>
+        <h2>8. Propiedad Intelectual</h2>
+        <p>
+          Excluyendo transmisiones externas, logotipos de terceros y contenido aportado por el usuario, la Aplicación y su código original, diseño, gráficos, interfaz de usuario, textos, marcas y elementos distintivos ("PL Software Lab" / "PL Software") pertenecen a PL Software Lab y están protegidos por las leyes aplicables de derechos de autor, marcas comerciales y propiedad intelectual en todo el mundo.
+        </p>
 
-      <h2>11. Privacy</h2>
-      <p>
-        Your privacy is important to us. Please review our <a href="privacy-policy.html">Privacy Policy</a> to understand how we and our service providers collect, use, store, and protect information when you use the App.
-      </p>
+        <h2>9. Actualizaciones, Acceso a Internet y Disponibilidad</h2>
+        <p>
+          Podemos publicar periódicamente actualizaciones, correcciones de errores o cambios en la Aplicación, y podemos modificar, suspender o discontinuar cualquier función o la Aplicación completa en cualquier momento sin responsabilidad. Ciertas funciones (como la transmisión de radio en línea y los anuncios) requieren una conexión activa a Internet; eres responsable de los cargos de datos móviles o Wi-Fi cobrados por tu operador o proveedor de Internet.
+        </p>
 
-      <h2>12. Termination</h2>
-      <p>
-        These Terms remain in effect until terminated by either you or PL Software Lab. You may terminate them at any time by uninstalling the App and ceasing all use of the Service. We may suspend or terminate your access to the App immediately, without prior notice, if you breach these Terms or if we discontinue the Service. Upon termination, all licenses granted to you under these Terms will immediately cease.
-      </p>
+        <h2>10. Términos de Google Play</h2>
+        <p>
+          La descarga y el uso de la Aplicación desde Google Play también están sujetos a los Términos de Servicio de Google Play. Reconoces que estos Términos se celebran entre tú y PL Software Lab —no con Google LLC— y que PL Software Lab es el único responsable de la Aplicación, su contenido, mantenimiento y soporte.
+        </p>
 
-      <h2>13. Disclaimer of Warranties</h2>
-      <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE APP AND SERVICE ARE PROVIDED ON AN <strong>"AS IS"</strong> AND <strong>"AS AVAILABLE"</strong> BASIS WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APP WILL BE UNINTERRUPTED, ERROR-FREE, SECURE, OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS.
-      </p>
+        <h2>11. Privacidad</h2>
+        <p>
+          Tu privacidad es importante para nosotros. Consulta nuestra <a href="privacy-policy.html">Política de Privacidad</a> para entender cómo nosotros y nuestros proveedores de servicios recopilamos, utilizamos, almacenamos y protegemos la información cuando usas la Aplicación.
+        </p>
 
-      <h2>14. Limitation of Liability</h2>
-      <p>
-        TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL PL SOFTWARE LAB OR ITS DEVELOPERS, AFFILIATES, OR LICENSORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF DATA, PROFITS, REVENUE, OR GOODWILL ARISING OUT OF OR RELATED TO YOUR USE OF OR INABILITY TO USE THE APP, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. TO THE EXTENT LIABILITY CANNOT BE EXCLUDED, OUR TOTAL CUMULATIVE LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID TO US FOR THE APP IN THE TWELVE (12) MONTHS PRECEDING THE CLAIM (OR USD $10.00 IF YOU USED THE APP FREE OF CHARGE).
-      </p>
-      <p>
-        Some jurisdictions do not allow the exclusion of certain warranties or the limitation of liability for incidental or consequential damages; in such jurisdictions, our liability will be limited to the greatest extent permitted by law.
-      </p>
+        <h2>12. Terminación</h2>
+        <p>
+          Estos Términos permanecen vigentes hasta que tú o PL Software Lab los den por terminados. Puedes finalizarlos en cualquier momento desinstalando la Aplicación y dejando de usar el Servicio. Podemos suspender o terminar tu acceso a la Aplicación de inmediato y sin previo aviso si incumples estos Términos o si descontinuamos el Servicio. Al finalizar, todas las licencias otorgadas bajo estos Términos cesarán de inmediato.
+        </p>
 
-      <h2>15. Governing Law &amp; Severability</h2>
-      <p>
-        These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict-of-law principles, while preserving any mandatory consumer protection rights provided by the laws of your country of residence. If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions will remain in full force and effect.
-      </p>
+        <h2>13. Exclusión de Garantías</h2>
+        <p>
+          EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY APLICABLE, LA APLICACIÓN Y EL SERVICIO SE PROPORCIONAN <strong>"TAL CUAL"</strong> Y <strong>"SEGÚN DISPONIBILIDAD"</strong>, SIN GARANTÍAS DE NINGÚN TIPO, YA SEAN EXPRESAS, IMPLÍCITAS O LEGALES, INCLUIDAS LAS GARANTÍAS IMPLÍCITAS DE COMERCIABILIDAD, IDONEIDAD PARA UN PROPÓSITO PARTICULAR, TITULARIDAD Y NO INFRACCIÓN. NO GARANTIZAMOS QUE LA APLICACIÓN FUNCIONE SIN INTERRUPCIONES, SIN ERRORES, DE FORMA SEGURA O LIBRE DE VIRUS U OTROS COMPONENTES DAÑINOS.
+        </p>
 
-      <h2>16. Changes to These Terms</h2>
-      <p>
-        We may update these Terms of Service from time to time to reflect changes in our apps, legal requirements, or business practices. When we make changes, we will post the revised Terms on this page and update the "Effective Date &amp; Last Updated" date at the top. Your continued use of the App after any changes become effective constitutes your acceptance of the updated Terms.
-      </p>
+        <h2>14. Limitación de Responsabilidad</h2>
+        <p>
+          EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY APLICABLE, EN NINGÚN CASO PL SOFTWARE LAB NI SUS DESARROLLADORES, AFILIADOS O LICENCIANTES SERÁN RESPONSABLES POR DAÑOS INDIRECTOS, INCIDENTALES, ESPECIALES, CONSECUENTES O PUNITIVOS, NI POR PÉRDIDA DE DATOS, BENEFICIOS, INGRESOS O FONDO DE COMERCIO DERIVADOS O RELACIONADOS CON EL USO O LA IMPOSIBILIDAD DE USAR LA APLICACIÓN, INCLUSO SI SE HA ADVERTIDO SOBRE LA POSIBILIDAD DE DICHOS DAÑOS. EN LA MEDIDA EN QUE LA RESPONSABILIDAD NO PUEDA EXCLUIRSE, NUESTRA RESPONSABILIDAD TOTAL ACUMULADA NO EXCEDERÁ EL MONTO QUE NOS HAYAS PAGADO POR LA APLICACIÓN EN LOS DOCE (12) MESES ANTERIORES A LA RECLAMACIÓN (O USD $10.00 SI UTILIZASTE LA APLICACIÓN DE FORMA GRATUITA).
+        </p>
+        <p>
+          Algunas jurisdicciones no permiten la exclusión de determinadas garantías ni la limitación de responsabilidad por daños incidentales o consecuentes; en dichas jurisdicciones, nuestra responsabilidad se limitará al máximo permitido por la ley.
+        </p>
 
-      <h2>17. Contact Us</h2>
-      <p>If you have any questions, feedback, support requests, or copyright notices regarding these Terms of Service or our Apps, please contact us:</p>
-      <ul>
-        <li><strong>Developer:</strong> PL Software Lab (PL Software)</li>
-        <li><strong>Email:</strong> <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a></li>
-        <li><strong>Website:</strong> <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a></li>
-      </ul>
+        <h2>15. Ley Aplicable y Divisibilidad</h2>
+        <p>
+          Estos Términos se regirán e interpretarán de conformidad con las leyes aplicables, sin tener en cuenta los principios sobre conflictos de leyes, preservando los derechos obligatorios de protección al consumidor establecidos por las leyes de tu país de residencia. Si alguna disposición de estos Términos se considera inválida o inaplicable, las demás disposiciones seguirán plenamente vigentes.
+        </p>
+
+        <h2>16. Cambios en Estos Términos</h2>
+        <p>
+          Podemos actualizar estos Términos de Servicio periódicamente para reflejar cambios en nuestras aplicaciones, requisitos legales o prácticas comerciales. Cuando realicemos cambios, publicaremos los Términos revisados en esta página y actualizaremos la fecha de "Fecha de entrada en vigor y última actualización" en la parte superior. El uso continuado de la Aplicación después de que los cambios entren en vigor constituye tu aceptación de los Términos actualizados.
+        </p>
+
+        <h2>17. Contáctanos</h2>
+        <p>Si tienes preguntas, comentarios, solicitudes de soporte o avisos sobre derechos de autor relacionados con estos Términos de Servicio o nuestras Aplicaciones, contáctanos:</p>
+        <ul>
+          <li><strong>Desarrollador:</strong> PL Software Lab (PL Software)</li>
+          <li><strong>Correo electrónico:</strong> <a href="mailto:pepotas07@gmail.com">pepotas07@gmail.com</a></li>
+          <li><strong>Sitio web:</strong> <a href="https://pepotas07-commits.github.io/">https://pepotas07-commits.github.io/</a></li>
+        </ul>
+      </div>
+
     </article>
   </main>
 
@@ -395,11 +589,11 @@
     <div class="footer-inner">
       <div class="footer-brand">PL Software Lab</div>
       <div class="footer-links">
-        <a href="index.html#products">Products</a>
-        <a href="index.html#about">About</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-of-service.html">Terms of Service</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="index.html#products"><span class="lang-en">Products</span><span class="lang-es">Productos</span></a>
+        <a href="index.html#about"><span class="lang-en">About</span><span class="lang-es">Acerca de</span></a>
+        <a href="privacy-policy.html"><span class="lang-en">Privacy Policy</span><span class="lang-es">Política de Privacidad</span></a>
+        <a href="terms-of-service.html"><span class="lang-en">Terms of Service</span><span class="lang-es">Términos de Servicio</span></a>
+        <a href="index.html#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a>
       </div>
       <div>© 2026 PL Software Lab</div>
     </div>

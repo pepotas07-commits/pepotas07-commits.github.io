@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PL Software Lab — Entertainment & Family</title>
+  <title>PL Software Lab — Entertainment &amp; Family</title>
+  <script src="lang.js"></script>
   <style>
     :root {
       --primary: #5b4b8a;
@@ -15,6 +16,11 @@
       --muted: #6b6680;
       --radius: 12px;
       --shadow: 0 4px 20px rgba(91, 75, 138, 0.08);
+    }
+
+    html[lang="en"] .lang-es,
+    html[lang="es"] .lang-en {
+      display: none !important;
     }
 
     * {
@@ -46,6 +52,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .logo {
@@ -67,11 +74,12 @@
       place-items: center;
       color: white;
       font-size: 1.1rem;
+      flex-shrink: 0;
     }
 
     nav ul {
       display: flex;
-      gap: 1.8rem;
+      gap: 1.5rem;
       list-style: none;
     }
 
@@ -85,6 +93,42 @@
 
     nav a:hover {
       color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: #f0edf8;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lang-btn:hover {
+      color: var(--primary);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .btn {
@@ -327,6 +371,7 @@
     .footer-links {
       display: flex;
       gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
     .footer-links a {
@@ -373,10 +418,14 @@
       nav ul {
         display: none;
       }
+
+      .nav-cta {
+        display: none;
+      }
     }
   </style>
 </head>
-<body>
+<body data-title-en="PL Software Lab — Entertainment & Family" data-title-es="PL Software Lab — Entretenimiento y Familia">
 
   <!-- Header -->
   <header>
@@ -387,28 +436,39 @@
       </a>
       <nav>
         <ul>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="privacy-policy.html">Privacy Policy</a></li>
-          <li><a href="terms-of-service.html">Terms of Service</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#products"><span class="lang-en">Products</span><span class="lang-es">Productos</span></a></li>
+          <li><a href="#about"><span class="lang-en">About</span><span class="lang-es">Acerca de</span></a></li>
+          <li><a href="privacy-policy.html"><span class="lang-en">Privacy Policy</span><span class="lang-es">Privacidad</span></a></li>
+          <li><a href="terms-of-service.html"><span class="lang-en">Terms of Service</span><span class="lang-es">Términos</span></a></li>
+          <li><a href="#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a></li>
         </ul>
       </nav>
-      <a href="#contact" class="btn">Get Started</a>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a href="#contact" class="btn nav-cta"><span class="lang-en">Get Started</span><span class="lang-es">Empezar</span></a>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
   <section class="hero">
     <div class="hero-content">
-      <h1>Software for <span>fun</span> and <span>family</span></h1>
-      <p>
-        PL Software Lab builds simple, delightful tools that bring families together 
+      <h1 class="lang-en">Software for <span>fun</span> and <span>family</span></h1>
+      <h1 class="lang-es">Software para la <span>diversión</span> y la <span>familia</span></h1>
+      <p class="lang-en">
+        PL Software Lab builds simple, delightful tools that bring families together
         through games, creative apps, and shared entertainment experiences.
       </p>
+      <p class="lang-es">
+        PL Software Lab crea herramientas sencillas y agradables que unen a las familias
+        a través de juegos, aplicaciones creativas y experiencias de entretenimiento compartido.
+      </p>
       <div class="hero-actions">
-        <a href="#products" class="btn">Explore Products</a>
-        <a href="#about" class="btn btn-accent">Our Mission</a>
+        <a href="#products" class="btn"><span class="lang-en">Explore Products</span><span class="lang-es">Explorar Productos</span></a>
+        <a href="#about" class="btn btn-accent"><span class="lang-en">Our Mission</span><span class="lang-es">Nuestra Misión</span></a>
       </div>
     </div>
     <div class="hero-visual">
@@ -424,32 +484,49 @@
   <!-- Products -->
   <section id="products">
     <div class="section-title">
-      <h2>What we build</h2>
-      <p>Practical software designed for real families and everyday entertainment.</p>
+      <h2 class="lang-en">What we build</h2>
+      <h2 class="lang-es">Lo que desarrollamos</h2>
+      <p class="lang-en">Practical software designed for real families and everyday entertainment.</p>
+      <p class="lang-es">Software práctico diseñado para familias reales y el entretenimiento diario.</p>
     </div>
     <div class="grid">
       <div class="card">
         <div class="card-icon">🎲</div>
-        <h3>Family Game Hub</h3>
-        <p>
-          Multiplayer party games and board-game style apps that work on phones, 
+        <h3 class="lang-en">Family Game Hub</h3>
+        <h3 class="lang-es">Centro de Juegos Familiares</h3>
+        <p class="lang-en">
+          Multiplayer party games and board-game style apps that work on phones,
           tablets, and TVs — perfect for game nights.
+        </p>
+        <p class="lang-es">
+          Juegos multijugador para fiestas y aplicaciones estilo juego de mesa compatibles con teléfonos,
+          tablets y televisores: ideales para noches de juegos.
         </p>
       </div>
       <div class="card">
         <div class="card-icon">📚</div>
-        <h3>Story & Learn</h3>
-        <p>
-          Interactive story apps and light educational games for kids, 
+        <h3 class="lang-en">Story &amp; Learn</h3>
+        <h3 class="lang-es">Historias y Aprendizaje</h3>
+        <p class="lang-en">
+          Interactive story apps and light educational games for kids,
           with parent controls and offline mode.
+        </p>
+        <p class="lang-es">
+          Aplicaciones de cuentos interactivos y juegos educativos ligeros para niños,
+          con controles parentales y modo sin conexión.
         </p>
       </div>
       <div class="card">
         <div class="card-icon">🎵</div>
-        <h3>Shared Media Tools</h3>
-        <p>
+        <h3 class="lang-en">Shared Media Tools</h3>
+        <h3 class="lang-es">Herramientas de Medios Compartidos</h3>
+        <p class="lang-en">
           Simple tools for radio and music playlists — tune in to favorite stations,
           organize your tracks, and enjoy shared listening moments together anywhere.
+        </p>
+        <p class="lang-es">
+          Herramientas sencillas para radio y listas de música: sintoniza tus estaciones favoritas,
+          organiza tus canciones y disfruta momentos musicales compartidos en cualquier lugar.
         </p>
       </div>
     </div>
@@ -459,24 +536,41 @@
   <section id="about">
     <div class="mission">
       <div>
-        <h2>Built for real life</h2>
-        <p>
-          We believe software should help families spend better time together — 
-          not pull them further apart. Every product from PL Software Lab is designed 
+        <h2 class="lang-en">Built for real life</h2>
+        <h2 class="lang-es">Hecho para la vida real</h2>
+        <p class="lang-en">
+          We believe software should help families spend better time together —
+          not pull them further apart. Every product from PL Software Lab is designed
           with simplicity, safety, and shared moments in mind.
         </p>
-        <p>
-          No complicated accounts. No endless notifications. Just useful, 
+        <p class="lang-es">
+          Creemos que el software debe ayudar a las familias a pasar mejor tiempo juntas,
+          no a distanciarlas. Cada producto de PL Software Lab está diseñado pensando en
+          la simplicidad, la seguridad y los momentos compartidos.
+        </p>
+        <p class="lang-en">
+          No complicated accounts. No endless notifications. Just useful,
           fun tools that fit into everyday family life.
+        </p>
+        <p class="lang-es">
+          Sin cuentas complicadas. Sin notificaciones interminables. Solo herramientas útiles
+          y divertidas que se adaptan a la vida diaria en familia.
         </p>
       </div>
       <div>
-        <ul>
+        <ul class="lang-en">
           <li>Family-first design</li>
           <li>Privacy by default</li>
           <li>Works offline when possible</li>
           <li>Simple pricing, no tricks</li>
           <li>Made for all ages</li>
+        </ul>
+        <ul class="lang-es">
+          <li>Diseño centrado en la familia</li>
+          <li>Privacidad desde el diseño</li>
+          <li>Funciona sin conexión cuando es posible</li>
+          <li>Precios claros, sin trucos</li>
+          <li>Hecho para todas las edades</li>
         </ul>
       </div>
     </div>
@@ -485,9 +579,13 @@
   <!-- CTA -->
   <section id="contact">
     <div class="cta">
-      <h2>Ready to try something fun?</h2>
-      <p>
+      <h2 class="lang-en">Ready to try something fun?</h2>
+      <h2 class="lang-es">¿Listo para probar algo divertido?</h2>
+      <p class="lang-en">
         Join the early access list or reach out if you have an idea for a family-friendly app.
+      </p>
+      <p class="lang-es">
+        Únete a la lista de acceso anticipado o escríbenos si tienes una idea para una aplicación familiar.
       </p>
       <a href="mailto:pepotas07@gmail.com" class="btn">pepotas07@gmail.com</a>
     </div>
@@ -498,11 +596,11 @@
     <div class="footer-inner">
       <div class="footer-brand">PL Software Lab</div>
       <div class="footer-links">
-        <a href="#products">Products</a>
-        <a href="#about">About</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms-of-service.html">Terms of Service</a>
-        <a href="#contact">Contact</a>
+        <a href="#products"><span class="lang-en">Products</span><span class="lang-es">Productos</span></a>
+        <a href="#about"><span class="lang-en">About</span><span class="lang-es">Acerca de</span></a>
+        <a href="privacy-policy.html"><span class="lang-en">Privacy Policy</span><span class="lang-es">Política de Privacidad</span></a>
+        <a href="terms-of-service.html"><span class="lang-en">Terms of Service</span><span class="lang-es">Términos de Servicio</span></a>
+        <a href="#contact"><span class="lang-en">Contact</span><span class="lang-es">Contacto</span></a>
       </div>
       <div>© 2026 PL Software Lab</div>
     </div>
